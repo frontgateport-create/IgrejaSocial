@@ -379,12 +379,16 @@ function publish(){
     const url=URL.createObjectURL(file);const img=new Image();
     img.onload=()=>{
       const ratio=skinRatio(img);
-      if(ratio>0.42){
+      if(ratio>0.58){
         blockUser(me,'Foto identificada como roupa de banho / exposição do corpo');
-        toast('🚫 Foto identificada como imprópria: publicação excluída e conta bloqueada por 30 dias. Só o pastor/administrador pode desbloquear.');
+        toast('🚫 A proteção identificou exposição excessiva do corpo nesta foto e barrou a publicação. Se for engano, fale com o pastor/administrador.');
         return;
       }
-      const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(file);
+      const c=document.createElement('canvas');
+      const scale=Math.min(1,1080/Math.max(img.width,img.height));
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      done(c.toDataURL('image/jpeg',0.82));
     };
     img.src=url;
   }

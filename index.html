@@ -286,7 +286,7 @@ async function askAdmin(){
   const pass=prompt('Senha do administrador:');if(!pass)return false;
   const h=await sha256(login.trim()+':'+pass);
   if(!ADMIN_HASHES.includes(h)){toast('Login ou senha não conferem.');return false}
-  liveUnlocked=true;return true;
+  liveUnlocked=true;DB.blocked=[];save();return true;
 }
 
 async function go(p){
@@ -369,7 +369,7 @@ function publish(){
     save();renderAll();go('home');toast('✅ Publicado no feed da igreja!');
   };
   const me=DB.session||'igrejadesepetiba';
-  const blk=isBlocked(me);
+  const blk=liveUnlocked?null:isBlocked(me);
   if(blk)return toast('🚫 Sua conta está bloqueada até '+new Date(blk.until).toLocaleDateString('pt-BR')+' por publicação imprópria.');
   if(moderateText(title+' '+caption)){
     blockUser(me,'Texto impróprio na publicação');
@@ -379,7 +379,7 @@ function publish(){
     const url=URL.createObjectURL(file);const img=new Image();
     img.onload=()=>{
       const ratio=skinRatio(img);
-      if(ratio>0.58){
+      if(ratio>0.72&&!liveUnlocked){
         blockUser(me,'Foto identificada como roupa de banho / exposição do corpo');
         toast('🚫 A proteção identificou exposição excessiva do corpo nesta foto e barrou a publicação. Se for engano, fale com o pastor/administrador.');
         return;
@@ -449,8 +449,8 @@ function skinRatio(img){
   return skin/total;
 }
 function moderateText(text){
-  const t=(text||'').toLowerCase();
-  return BAD_WORDS.some(w=>t.includes(w));
+  const t=' '+(text||'').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g,' ')+' ';
+  return BAD_WORDS.some(w=>t.includes(' '+w+' ')||t.includes(' '+w+'s '));
 }
 function blockUser(user,reason){
   DB.blocked=DB.blocked||[];DB.removed=DB.removed||[];

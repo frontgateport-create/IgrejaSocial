@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Igreja de Sepetiba — Rede Social</title>
+<style>
+:root{--bg:#fff;--ink:#0f1419;--muted:#737373;--line:#dbdbdb;--brand:#e1306c;--orange:#f77737;--purple:#833ab4;--blue:#0095f6}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);padding-bottom:64px}
+.wrap{max-width:560px;margin:0 auto}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:40}
+.hbar{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{font-size:25px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(45deg,var(--purple),var(--brand),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.iconbtn{background:none;border:0;font-size:24px;cursor:pointer;position:relative;padding:4px}
+.badge{position:absolute;top:0;right:-2px;background:#ff3040;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 5px}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:16px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{text-align:center;flex:none;cursor:pointer;width:72px}
+.ring{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--orange),var(--brand),var(--purple),var(--orange));margin:0 auto}
+.ring.seen{background:#dbdbdb}
+.ring .in{width:100%;height:100%;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;font-weight:800}
+.story span{display:block;font-size:11px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:8px}
+.phead{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex:none}
+.phead b{font-size:14px}.phead .loc{font-size:12px;color:var(--muted)}
+.pimg{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:28px;cursor:pointer;user-select:none}
+.pimg .big{font-size:64px}.pimg h3{font-size:26px;margin:10px 0 6px}.pimg p{font-size:15px;opacity:.95;line-height:1.5}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.actions{display:flex;gap:14px;padding:10px 14px 4px;font-size:26px}
+.actions button{background:none;border:0;font-size:26px;cursor:pointer;line-height:1}
+.actions .sp{flex:1}
+.likes{padding:2px 14px;font-size:14px;font-weight:700}
+.caption{padding:2px 14px;font-size:14px;line-height:1.45}
+.comments{padding:2px 14px;font-size:14px;color:var(--muted)}
+.addcomment{display:flex;gap:8px;padding:6px 14px}
+.addcomment input{flex:1;border:0;outline:0;font-size:14px}
+.addcomment button{background:none;border:0;color:var(--blue);font-weight:800;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:50}
+nav button{background:none;border:0;font-size:26px;cursor:pointer;opacity:.55}
+nav button.on{opacity:1}
+.page{display:none}.page.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid .cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:30px;cursor:pointer;text-align:center;padding:8px}
+.grid .cell small{font-size:11px;font-weight:700;margin-top:4px}
+.search{padding:12px 16px}
+.search input{width:100%;padding:11px 14px;border:0;border-radius:12px;background:#efefef;font-size:14px;outline:0}
+.profile{padding:18px 16px}
+.prow{display:flex;align-items:center;gap:22px}
+.pava{width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--orange),var(--brand),var(--purple),var(--orange))}
+.pava .in{width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#111,#444);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px}
+.stats{flex:1;display:flex;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:17px}.stats span{font-size:13px;color:var(--muted)}
+.bio{margin-top:12px;font-size:14px;line-height:1.5}
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer}
+.btn-blue{background:var(--blue);color:#fff}.btn-gray{background:#efefef;color:var(--ink)}
+.btn-grad{background:linear-gradient(45deg,var(--purple),var(--brand),var(--orange));color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{display:flex;gap:12px;align-items:center;padding:12px 16px}
+.item .grow{flex:1;min-width:0}.item b{font-size:14px}.item .sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:80;display:none;align-items:center;justify-content:center;color:#fff}
+.modal.on{display:flex}
+.storyview{width:min(94vw,420px);aspect-ratio:9/16;max-height:92vh;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;position:relative}
+.progress{position:absolute;top:12px;left:12px;right:12px;height:3px;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:#fff;width:0;animation:fill 5s linear forwards}
+@keyframes fill{to{width:100%}}
+input,textarea,select{font-size:14px}
+.field{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin:6px 0 12px}
+label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;display:none;z-index:99;max-width:92vw;text-align:center}
+.heartpop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:110px;pointer-events:none;z-index:70;opacity:0}
+.heartpop.pop{animation:pop .7s ease}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<div id="auth" style="display:none;max-width:420px;margin:0 auto;padding:34px 22px;text-align:center">
+ <div class="logo" style="font-size:38px">Igreja de Sepetiba</div>
+ <p style="color:var(--muted);margin:8px 0 24px">Nossa casa, nossa gente, nosso lugar de viver a unidade!</p>
+ <div id="authLogin">
+  <input class="field" id="loginUser" placeholder="Usuário, e-mail ou celular">
+  <input class="field" id="loginPass" type="password" placeholder="Senha">
+  <button class="btn btn-blue" style="width:100%" onclick="doLogin()">Entrar</button>
+  <p style="margin:16px 0;color:var(--muted);font-size:13px">— ou —</p>
+  <button class="btn btn-gray" style="width:100%" onclick="showAuth('cadastro')">Criar conta nova</button>
+ </div>
+ <div id="authCadastro" style="display:none;text-align:left">
+  <label>Nome completo</label><input class="field" id="cadName">
+  <label>Nome de usuário</label><input class="field" id="cadUser" placeholder="ex.: maria.souza">
+  <label>E-mail ou WhatsApp</label><input class="field" id="cadContact">
+  <label>Senha</label><input class="field" id="cadPass" type="password">
+  <label>Você é</label><select class="field" id="cadType"><option>Membro da igreja</option><option>Visitante</option><option>Líder / ministério</option></select>
+  <div style="background:#fafafa;border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 12px;font-size:13px;line-height:1.6">
+   <b>Termos de uso e conduta cristã</b><br>
+   Ao se cadastrar, você concorda que é <b>proibido</b> publicar neste aplicativo fotos, vídeos ou textos com:
+   exposição do corpo ou roupa de banho; bebidas alcoólicas ou ambientes de bar; pessoas em estado de embriaguez;
+   palavras de baixo calão; e qualquer conteúdo contrário à fé, à prática do Evangelho, à Palavra de Deus e aos costumes cristãos.<br>
+   O aplicativo identifica esse tipo de publicação automaticamente, exclui o conteúdo e bloqueia a conta por
+   <b>30 dias</b>. Somente o administrador/pastor pode desbloquear antes do prazo. Ao aceitar, você declara estar
+   ciente dessas regras, para proteção da igreja e de todos os membros.
+  </div>
+  <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;font-size:14px;color:var(--ink);margin-bottom:12px">
+   <input type="checkbox" id="cadTerms" style="width:20px;height:20px;margin-top:1px">
+   <span>Li e <b>concordo</b> com os termos de uso e conduta cristã.</span>
+  </label>
+  <button class="btn btn-grad" style="width:100%" onclick="doCadastro()">Cadastrar</button>
+  <button class="btn btn-gray" style="width:100%;margin-top:8px" onclick="showAuth('login')">Já tenho conta</button>
+ </div>
+ <p style="color:var(--muted);font-size:12px;margin-top:22px">Ao entrar, você concorda em usar a rede com respeito e edificação. 🙏</p>
+</div>
+<div id="mainApp">
+<header><div class="hbar">
+ <div class="logo">Igreja de Sepetiba</div>
+ <div class="row">
+  <button class="iconbtn" onclick="go('notificacoes')">♡<span class="badge" id="notifBadge">3</span></button>
+  <button class="iconbtn" onclick="go('mensagens')">➤<span class="badge">2</span></button>
+ </div>
+</div></header>
+
+<div class="wrap">
+<section class="page on" id="page-home">
+ <div class="stories" id="stories"></div>
+ <div id="feed"></div>
+</section>
+
+<section class="page" id="page-live">
+ <div style="padding:18px 16px">
+  <h2>🔴 Live dos cultos</h2>
+  <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:8px 0 14px">
+  Transmita direto pelo <b>celular</b> ou pela <b>webcam do computador da igreja</b>: toque em iniciar,
+  autorize a câmera e o microfone, e a live começa. Quem estiver no aplicativo assiste e comenta ao vivo.</p>
+  <div style="background:#000;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:16/9">
+   <video id="liveVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+   <div id="liveOff" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px">
+    <div style="font-size:52px">⛪</div><b>Igreja de Sepetiba</b>
+    <span style="opacity:.85;font-size:13px;margin-top:4px">Nenhuma live no momento.<br>Domingo 9h30 e 19h • Quarta 19h30</span>
+   </div>
+   <div id="liveBadge" style="display:none;position:absolute;top:12px;left:12px;background:#ff3040;color:#fff;font-weight:800;padding:4px 10px;border-radius:8px;font-size:13px">🔴 AO VIVO • <span id="liveViewers">0</span> assistindo</div>
+  </div>
+  <div class="row" style="margin-top:12px">
+   <button class="btn" id="btnStartLive" style="flex:1;background:#ff3040;color:#fff" onclick="startLive()">🔴 Iniciar live</button>
+   <button class="btn btn-gray" id="btnFlip" onclick="flipCamera()" style="display:none">🔄 Virar câmera</button>
+   <button class="btn btn-gray" id="btnEndLive" onclick="endLive()" style="display:none">Encerrar</button>
+  </div>
+  <label style="display:block;margin-top:14px">Câmera (celular ou webcam do computador)</label>
+  <select class="field" id="cameraSelect"></select>
+  <div style="border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:18px">
+   <h3>🎬 Mesa de corte — até 4 câmeras</h3>
+   <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:8px 0 12px">
+   O administrador gera o código da transmissão e envia o link para até <b>3 celulares</b>, além do
+   computador central. Cada aparelho entra como uma câmera e o computador escolhe qual vai ao ar, fazendo o corte.</p>
+   <div class="row">
+    <button class="btn btn-grad" style="flex:1" onclick="directorLogin()">🔑 Entrar como administrador</button>
+    <button class="btn btn-gray" style="flex:1" onclick="joinAsCamera()">📱 Entrar como câmera</button>
+   </div>
+   <div id="directorPanel" style="display:none;margin-top:14px">
+    <label>Código da transmissão</label>
+    <div class="row"><input class="field" id="roomCode" readonly style="flex:1;margin:0;font-weight:800;letter-spacing:2px;text-align:center">
+     <button class="btn btn-blue" onclick="copyRoomLinks()">Copiar links</button></div>
+    <div id="cameraLinks" style="font-size:13px;color:var(--muted);line-height:1.7;margin:10px 0"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="cameraGrid"></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">Toque numa câmera para colocar no ar. A que está no ar fica com a borda vermelha.</p>
+   </div>
+  </div>
+  <h3 style="margin:14px 0 8px">Comentários ao vivo</h3>
+  <div id="liveChat" style="min-height:70px"></div>
+  <div class="row"><input id="liveInput" class="field" style="flex:1;margin:0" placeholder="Comente na live…"
+    onkeydown="if(event.key==='Enter')sendLiveComment()">
+   <button class="btn btn-blue" onclick="sendLiveComment()">Enviar</button>
+   <button class="btn btn-gray" onclick="liveHeart()">❤️</button></div>
+ </div>
+</section>
+
+<section class="page" id="page-explorar">
+ <div class="search"><input id="search" placeholder="Pesquisar" oninput="renderExplore()"></div>
+ <div class="grid" id="explore"></div>
+</section>
+
+<section class="page" id="page-criar">
+ <div style="padding:18px 16px">
+  <h2 style="margin-bottom:14px">Nova publicação</h2>
+  <label>Foto (opcional)</label>
+  <input class="field" type="file" accept="image/*" id="newPhoto">
+  <label>Emoji da arte (se não enviar foto)</label>
+  <select class="field" id="newEmoji"><option>🙏</option><option>🎵</option><option>⛪</option><option>📖</option><option>❤️</option><option>🔥</option><option>🕊️</option><option>🎉</option></select>
+  <label>Título da arte</label><input class="field" id="newTitle" placeholder="Ex.: Culto de domingo">
+  <label>Legenda</label><textarea class="field" id="newCaption" rows="3" placeholder="Escreva uma legenda…"></textarea>
+  <button class="btn btn-grad" style="width:100%" onclick="publish()">Publicar</button>
+ </div>
+</section>
+
+<section class="page" id="page-mensagens">
+ <div style="padding:16px"><h2>Mensagens</h2></div>
+ <div id="chatList"></div>
+ <div id="chatView" style="display:none;padding:0 16px 16px"></div>
+</section>
+
+<section class="page" id="page-notificacoes">
+ <div style="padding:16px"><h2>Notificações</h2></div>
+ <div id="notifList"></div>
+</section>
+
+<section class="page" id="page-moderacao">
+ <div style="padding:18px 16px">
+  <h2>🛡️ Proteção e Moderação</h2>
+  <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:8px 0 14px">
+  Este aplicativo é da igreja e protege a família. Publicações com foto de roupa de banho, biquíni,
+  sem camisa, roupa curta ou conteúdo obsceno são <b>identificadas automaticamente, excluídas</b> e a
+  conta fica <b>bloqueada por 30 dias</b>. Só o administrador/pastor pode desbloquear antes do prazo.</p>
+  <div id="blockedList"></div>
+  <h3 style="margin:18px 0 8px">Publicações barradas</h3>
+  <div id="removedList"></div>
+  <button class="btn btn-gray" style="width:100%;margin-top:14px" onclick="adminUnlock()">🔑 Área do administrador / pastor</button>
+ </div>
+</section>
+
+<section class="page" id="page-perfil">
+ <div class="profile">
+  <div class="prow">
+   <div class="pava"><div class="in">✝️</div></div>
+   <div class="stats">
+    <div><b id="stPosts">0</b><span>publicações</span></div>
+    <div><b>1.248</b><span>seguidores</span></div>
+    <div><b>186</b><span>seguindo</span></div>
+   </div>
+  </div>
+  <div class="bio"><b>igrejadesepetiba</b> • Igreja Batista Central de Sepetiba<br>
+  Nossa casa, nossa gente, nosso lugar de viver a unidade! 🙏<br>
+  📍 Estrada do Piaí, 5591 — Sepetiba, RJ<br>
+  ⛪ Domingo 9h30 e 19h • Sepetiba Kids</div>
+  <div class="row" style="margin-top:14px">
+   <button class="btn btn-blue" style="flex:1" id="followBtn" onclick="toggleFollow()">Seguir</button>
+   <button class="btn btn-gray" style="flex:1" onclick="go('mensagens')">Mensagem</button>
+   <button class="btn btn-gray" onclick="shareProfile()">↗</button>
+   <button class="btn btn-gray" onclick="logout()">Sair</button>
+  </div>
+ </div>
+ <div class="grid" id="profileGrid"></div>
+</section>
+</div>
+
+<nav>
+ <button class="on" data-p="home" onclick="go('home')">⌂</button>
+ <button data-p="explorar" onclick="go('explorar')">⌕</button>
+ <button data-p="live" onclick="go('live')">🔴</button>
+ <button data-p="criar" onclick="go('criar')">⊞</button>
+ <button data-p="mensagens" onclick="go('mensagens')">➤</button>
+ <button data-p="moderacao" onclick="go('moderacao')">🛡️</button>
+ <button data-p="perfil" onclick="go('perfil')">◉</button>
+</nav>
+
+<div class="modal" id="storyModal" onclick="closeStory()"><div class="storyview" id="storyView"></div></div>
+</div>
+<div class="heartpop" id="heartPop">❤️</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const KEY='igreja-social-v1';
+const GRADS=['linear-gradient(135deg,#833ab4,#e1306c)','linear-gradient(135deg,#f77737,#e1306c)','linear-gradient(135deg,#111,#833ab4)','linear-gradient(135deg,#0095f6,#833ab4)','linear-gradient(135deg,#f59e0b,#e1306c)','linear-gradient(135deg,#16a34a,#0095f6)'];
+const seed={following:false,seenStories:[],posts:[
+ {user:'igrejadesepetiba',loc:'Estrada do Piaí, 5591',emoji:'⛪',title:'Domingo é dia de celebrar!',text:'Celebrações às 9h30 e 19h, com Sepetiba Kids nos dois horários.',caption:'Nossa casa, nossa gente, nosso lugar de viver a unidade! 🙏 #IgrejaDeSepetiba #SomosUm',likes:248,liked:false,saved:false,comments:[{u:'maria.souza',t:'Amém! Estaremos lá 🙌'}],grad:0,img:null},
+ {user:'ministerio.louvor',loc:'Igreja de Sepetiba',emoji:'🎵',title:'Ensaio do louvor',text:'Quarta-feira, 19h30. Equipe escalada no AdoraWeb!',caption:'Preparando o coração e o repertório para domingo 🎶 #Louvor #AdoraWeb',likes:186,liked:false,saved:false,comments:[],grad:1,img:null},
+ {user:'sepetiba.kids',loc:'Sepetiba Kids',emoji:'🧒',title:'Sepetiba Kids',text:'Domingo 9h30 e 19h — diversão e Palavra para as crianças!',caption:'Traga seus filhos! 💛 #SepetibaKids',likes:154,liked:false,saved:false,comments:[{u:'ana.lima',t:'Meus filhos amam!'}],grad:4,img:null},
+ {user:'igrejadesepetiba',loc:'Maratona Bíblica',emoji:'📖',title:'Maratona Bíblica',text:'Leia a Bíblia toda com a gente, um dia de cada vez.',caption:'Comece hoje a sua leitura 📖 #MaratonaBiblica #Palavra',likes:203,liked:false,saved:false,comments:[],grad:3,img:null},
+ {user:'pgm.jovens',loc:'PGM Move',emoji:'🔥',title:'PGM Move — jovens',text:'Terça-feira, 20h. Pequeno grupo, grandes amizades.',caption:'Vem pro Move! 🔥 #PGMMove #Juventude',likes:167,liked:false,saved:false,comments:[],grad:2,img:null},
+ {user:'igrejadesepetiba',loc:'Jardim de Oração',emoji:'🙏',title:'Jardim de Oração',text:'Terça e quinta, 8h. Comece o dia na presença de Deus.',caption:'Orar muda tudo 🙏 #Oracao',likes:221,liked:false,saved:false,comments:[],grad:5,img:null}],
+chats:[{user:'ministerio.louvor',msgs:[{from:'them',t:'Paz! A escala de domingo já está no AdoraWeb 🎵'}]},
+{user:'secretaria.ibcs',msgs:[{from:'them',t:'Olá! Como podemos ajudar?'}]}],
+notifs:[{t:'<b>maria.souza</b> curtiu sua publicação.',when:'há 12 min'},
+{t:'<b>ministerio.louvor</b> começou a seguir você.',when:'há 1 h'},
+{t:'<b>ana.lima</b> comentou: “Amém! 🙌”',when:'há 2 h'}]};
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){DB=structuredClone(seed)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3200)}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STORIES=[{u:'igrejadesepetiba',e:'✝️',t:'Culto de domingo\n9h30 e 19h'},{u:'louvor',e:'🎵',t:'Ensaio quarta\n19h30'},{u:'kids',e:'🧒',t:'Sepetiba Kids\nDomingo'},{u:'pgm.move',e:'🔥',t:'PGM Move\nTerça 20h'},{u:'oracao',e:'🙏',t:'Jardim de Oração\nTer e qui 8h'},{u:'maratona',e:'📖',t:'Maratona Bíblica\nLeia hoje'}];
+
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='page-'+p));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(p==='notificacoes')$('#notifBadge').style.display='none';
+  window.scrollTo({top:0});
+}
+function renderStories(){
+  $('#stories').innerHTML=STORIES.map((s,i)=>
+   `<div class="story" onclick="openStory(${i})"><div class="ring ${DB.seenStories.includes(i)?'seen':''}">
+    <div class="in" style="background:${GRADS[i%GRADS.length]}">${s.e}</div></div><span>${s.u}</span></div>`).join('');
+}
+let storyTimer;
+function openStory(i){
+  const s=STORIES[i];if(!DB.seenStories.includes(i))DB.seenStories.push(i);save();renderStories();
+  const v=$('#storyView');v.style.background=GRADS[i%GRADS.length];
+  v.innerHTML=`<div class="progress"><i></i></div><div style="font-size:84px">${s.e}</div>
+   <h2 style="white-space:pre-line;margin-top:14px">${esc(s.t)}</h2>
+   <p style="margin-top:10px;opacity:.9">@${s.u}</p>`;
+  $('#storyModal').classList.add('on');
+  clearTimeout(storyTimer);storyTimer=setTimeout(closeStory,5000);
+}
+function closeStory(){$('#storyModal').classList.remove('on');clearTimeout(storyTimer)}
+
+function postHTML(p,i){
+  const media=p.img?`<div class="pimg" style="padding:0" ondblclick="doubleLike(${i})"><img src="${p.img}"></div>`
+   :`<div class="pimg" style="background:${GRADS[p.grad%GRADS.length]}" ondblclick="doubleLike(${i})">
+     <div class="big">${p.emoji}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`;
+  return `<article class="post">
+   <div class="phead"><div class="avatar" style="background:${GRADS[p.grad%GRADS.length]}">${p.emoji}</div>
+    <div style="flex:1"><b>${esc(p.user)}</b><div class="loc">${esc(p.loc||'')}</div></div><b>···</b></div>
+   ${media}
+   <div class="actions">
+    <button onclick="like(${i})">${p.liked?'❤️':'♡'}</button>
+    <button onclick="focusComment(${i})">💬</button>
+    <button onclick="sharePost(${i})">➤</button><span class="sp"></span>
+    <button onclick="savePost(${i})">${p.saved?'🔖':'🏷️'}</button></div>
+   <div class="likes">${p.likes.toLocaleString('pt-BR')} curtidas</div>
+   <div class="caption"><b>${esc(p.user)}</b> ${esc(p.caption)}</div>
+   ${p.comments.length?`<div class="comments">${p.comments.map(c=>`<div><b style="color:var(--ink)">${esc(c.u)}</b> ${esc(c.t)}</div>`).join('')}</div>`:''}
+   <div class="addcomment"><input id="comment-${i}" placeholder="Adicione um comentário…"
+     onkeydown="if(event.key==='Enter')addComment(${i})">
+    <button onclick="addComment(${i})">Publicar</button></div>
+  </article>`;
+}
+function renderFeed(){$('#feed').innerHTML=DB.posts.map(postHTML).join('')}
+function like(i){const p=DB.posts[i];p.liked=!p.liked;p.likes+=p.liked?1:-1;save();renderFeed();renderProfile()}
+function doubleLike(i){const p=DB.posts[i];if(!p.liked){p.liked=true;p.likes++;save();renderFeed()}
+  const h=$('#heartPop');h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')}
+function savePost(i){DB.posts[i].saved=!DB.posts[i].saved;save();renderFeed();
+  toast(DB.posts[i].saved?'🔖 Salvo nos seus itens.':'Removido dos salvos.')}
+function focusComment(i){document.querySelector('#comment-'+i)?.focus()}
+function addComment(i){const inp=$('#comment-'+i),t=inp.value.trim();if(!t)return;
+  DB.posts[i].comments.push({u:'voce',t});save();renderFeed();toast('💬 Comentário publicado!')}
+function sharePost(i){const p=DB.posts[i];
+  const t=`${p.title} — @${p.user}\n${p.caption}`;
+  if(navigator.share)navigator.share({title:'Igreja de Sepetiba',text:t}).catch(()=>{});
+  else{navigator.clipboard?.writeText(t);toast('📋 Texto copiado para compartilhar.')}}
+
+function renderExplore(){
+  const q=($('#search').value||'').toLowerCase();
+  $('#explore').innerHTML=DB.posts.map((p,i)=>({p,i}))
+   .filter(({p})=>(p.title+p.caption+p.user).toLowerCase().includes(q))
+   .map(({p,i})=>`<div class="cell" style="background:${GRADS[p.grad%GRADS.length]}" onclick="openPost(${i})">
+     ${p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`:`${p.emoji}<small>${esc(p.title)}</small>`}</div>`).join('')
+   ||'<p style="padding:20px;color:var(--muted)">Nada encontrado.</p>';
+}
+function openPost(i){go('home');setTimeout(()=>document.querySelectorAll('.post')[i]?.scrollIntoView({behavior:'smooth'}),60)}
+
+function publish(){
+  const title=$('#newTitle').value.trim()||'Nova publicação';
+  const caption=$('#newCaption').value.trim();
+  const file=$('#newPhoto').files[0];
+  const done=img=>{
+    DB.posts.unshift({user:'igrejadesepetiba',loc:'Igreja de Sepetiba',emoji:$('#newEmoji').value,
+      title,text:caption,caption,likes:0,liked:false,saved:false,comments:[],
+      grad:Math.floor(Math.random()*GRADS.length),img});
+    save();renderAll();go('home');toast('✅ Publicado no feed da igreja!');
+  };
+  const me=DB.session||'igrejadesepetiba';
+  const blk=isBlocked(me);
+  if(blk)return toast('🚫 Sua conta está bloqueada até '+new Date(blk.until).toLocaleDateString('pt-BR')+' por publicação imprópria.');
+  if(moderateText(title+' '+caption)){
+    blockUser(me,'Texto impróprio na publicação');
+    return toast('🚫 Publicação excluída automaticamente e conta bloqueada por 30 dias.');
+  }
+  if(file){
+    const url=URL.createObjectURL(file);const img=new Image();
+    img.onload=()=>{
+      const ratio=skinRatio(img);
+      if(ratio>0.42){
+        blockUser(me,'Foto identificada como roupa de banho / exposição do corpo');
+        toast('🚫 Foto identificada como imprópria: publicação excluída e conta bloqueada por 30 dias. Só o pastor/administrador pode desbloquear.');
+        return;
+      }
+      const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(file);
+    };
+    img.src=url;
+  }
+  else done(null);
+}
+
+function renderChats(){
+  $('#chatList').innerHTML=DB.chats.map((c,i)=>{
+    const last=c.msgs[c.msgs.length-1];
+    return `<div class="item" style="cursor:pointer" onclick="openChat(${i})">
+     <div class="avatar" style="background:${GRADS[i%GRADS.length]}">${c.user[0].toUpperCase()}</div>
+     <div class="grow"><b>${esc(c.user)}</b><div class="sub">${esc(last?last.t:'')}</div></div></div>`}).join('');
+}
+function openChat(i){
+  const c=DB.chats[i],v=$('#chatView');v.style.display='block';
+  v.innerHTML=`<h3 style="margin:10px 0">@${esc(c.user)}</h3>
+   <div>${c.msgs.map(m=>`<div style="display:flex;justify-content:${m.from==='me'?'flex-end':'flex-start'};margin:6px 0">
+     <span style="background:${m.from==='me'?'linear-gradient(45deg,#833ab4,#e1306c)':'#efefef'};color:${m.from==='me'?'#fff':'#111'};
+     padding:9px 14px;border-radius:20px;max-width:78%;font-size:14px">${esc(m.t)}</span></div>`).join('')}</div>
+   <div class="row" style="margin-top:10px"><input id="chatInput" class="field" style="flex:1;margin:0" placeholder="Mensagem…"
+     onkeydown="if(event.key==='Enter')sendMsg(${i})">
+    <button class="btn btn-blue" onclick="sendMsg(${i})">Enviar</button></div>`;
+  v.scrollIntoView({behavior:'smooth'});
+}
+function sendMsg(i){const inp=$('#chatInput'),t=inp.value.trim();if(!t)return;
+  DB.chats[i].msgs.push({from:'me',t});save();renderChats();openChat(i);
+  setTimeout(()=>{DB.chats[i].msgs.push({from:'them',t:'Amém! Recebido 🙏'});save();renderChats();openChat(i)},1200)}
+
+function renderNotifs(){
+  $('#notifList').innerHTML=DB.notifs.map(n=>
+   `<div class="item"><div class="avatar" style="background:linear-gradient(45deg,#833ab4,#e1306c)">♡</div>
+    <div class="grow"><span style="font-size:14px">${n.t}</span><div class="sub">${n.when}</div></div></div>`).join('');
+}
+function renderProfile(){
+  $('#stPosts').textContent=DB.posts.length;
+  $('#followBtn').textContent=DB.following?'Seguindo ✓':'Seguir';
+  $('#profileGrid').innerHTML=DB.posts.map((p,i)=>
+   `<div class="cell" style="background:${GRADS[p.grad%GRADS.length]}" onclick="openPost(${i})">
+    ${p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`:`${p.emoji}<small>${esc(p.title)}</small>`}</div>`).join('');
+}
+function toggleFollow(){DB.following=!DB.following;save();renderProfile();
+  toast(DB.following?'✅ Você está seguindo @igrejadesepetiba':'Você deixou de seguir.')}
+function shareProfile(){const t='Siga a Igreja de Sepetiba: @igrejadesepetiba — Estrada do Piaí, 5591, Sepetiba/RJ';
+  if(navigator.share)navigator.share({text:t}).catch(()=>{});
+  else{navigator.clipboard?.writeText(t);toast('📋 Perfil copiado para compartilhar.')}}
+
+/* ===== Proteção automática: identificação de foto imprópria ===== */
+const BAD_WORDS=['biquini','biquíni','sunga','sem camisa','roupa de banho','obsceno','sensual','nudez','pelado','pelada','cerveja','cachaça','cachaca','vodka','whisky','uísque','vinho','champanhe','bebida','bar','boteco','bêbado','bebado','bêbada','embriagado','porre','copão','copao','destilado','tequila','gin','caipirinha','cervejinha','gelada','skol','brahma','heineken'];
+function skinRatio(img){
+  const c=document.createElement('canvas');const W=80,H=80;c.width=W;c.height=H;
+  const x=c.getContext('2d');x.drawImage(img,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data;let skin=0,total=0;
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i],g=d[i+1],b=d[i+2];total++;
+    const max=Math.max(r,g,b),min=Math.min(r,g,b);
+    if(r>95&&g>40&&b>20&&max-min>15&&Math.abs(r-g)>15&&r>g&&r>b)skin++;
+  }
+  return skin/total;
+}
+function moderateText(text){
+  const t=(text||'').toLowerCase();
+  return BAD_WORDS.some(w=>t.includes(w));
+}
+function blockUser(user,reason){
+  DB.blocked=DB.blocked||[];DB.removed=DB.removed||[];
+  const until=Date.now()+30*24*60*60*1000;
+  DB.blocked=DB.blocked.filter(b=>b.user!==user);
+  DB.blocked.push({user,reason,until});
+  DB.removed.unshift({user,reason,when:Date.now()});
+  save();renderModeration();
+  return until;
+}
+function isBlocked(user){
+  const b=(DB.blocked||[]).find(x=>x.user===user);
+  if(!b)return null;
+  if(Date.now()>b.until){DB.blocked=DB.blocked.filter(x=>x.user!==user);save();return null}
+  return b;
+}
+function renderModeration(){
+  const bl=$('#blockedList');if(!bl)return;
+  const blocked=(DB.blocked||[]).filter(b=>Date.now()<b.until);
+  bl.innerHTML='<h3>Contas bloqueadas ('+blocked.length+')</h3>'+(blocked.map(b=>
+   `<div class="item"><div class="avatar" style="background:#dc2626">🚫</div>
+    <div class="grow"><b>@${esc(b.user)}</b><div class="sub">${esc(b.reason)} • libera em ${new Date(b.until).toLocaleDateString('pt-BR')}</div></div></div>`).join('')
+   ||'<p style="color:var(--muted);font-size:14px">Nenhuma conta bloqueada. 🙏</p>');
+  $('#removedList').innerHTML=(DB.removed||[]).map(r=>
+   `<div class="item"><div class="avatar" style="background:#111">🗑️</div>
+    <div class="grow"><b>@${esc(r.user)}</b><div class="sub">${esc(r.reason)} • ${new Date(r.when).toLocaleString('pt-BR')}</div></div></div>`).join('')
+   ||'<p style="color:var(--muted);font-size:14px">Nenhuma publicação barrada.</p>';
+}
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function adminUnlock(){
+  const login=prompt('Login do administrador/pastor:');if(!login)return;
+  const pass=prompt('Senha do administrador/pastor:');if(!pass)return;
+  const h=await sha256(login.trim()+':'+pass);
+  if(h!=='27c9e2f978bd64db19c258d9d6def3db157178b601dac98a9d86773e25cf7269')return toast('Login ou senha não conferem.');
+  const blocked=(DB.blocked||[]).filter(b=>Date.now()<b.until);
+  if(!blocked.length)return toast('Nenhuma conta bloqueada no momento. 🙏');
+  const user=prompt('Contas bloqueadas:\n'+blocked.map(b=>'@'+b.user).join('\n')+'\n\nDigite o usuário para desbloquear:');
+  if(!user)return;
+  DB.blocked=DB.blocked.filter(b=>b.user!==user.replace(/^@/,''));
+  save();renderModeration();toast('✅ @'+user.replace(/^@/,'')+' desbloqueado pelo administrador.');
+}
+
+/* ===== Live dos cultos: celular ou webcam do computador ===== */
+let liveStream=null,facing='user',liveTimer=null,viewers=0;
+async function listCameras(){
+  try{
+    const devs=await navigator.mediaDevices.enumerateDevices();
+    const cams=devs.filter(d=>d.kind==='videoinput');
+    $('#cameraSelect').innerHTML=cams.map((c,i)=>
+      `<option value="${c.deviceId}">${esc(c.label||('Câmera '+(i+1)))}</option>`).join('')
+      ||'<option value="">Câmera padrão</option>';
+  }catch(e){}
+}
+async function startLive(){
+  const me=DB.session||'igrejadesepetiba';
+  const blk=isBlocked(me);
+  if(blk)return toast('🚫 Conta bloqueada: não pode transmitir.');
+  try{
+    const deviceId=$('#cameraSelect').value;
+    liveStream=await navigator.mediaDevices.getUserMedia({
+      video:deviceId?{deviceId:{exact:deviceId}}:{facingMode:facing},
+      audio:true});
+  }catch(e){
+    return toast('Não consegui acessar a câmera. Autorize câmera e microfone no navegador e tente de novo.');
+  }
+  const v=$('#liveVideo');v.srcObject=liveStream;v.muted=true;
+  $('#liveOff').style.display='none';$('#liveBadge').style.display='block';
+  $('#btnStartLive').style.display='none';$('#btnEndLive').style.display='block';$('#btnFlip').style.display='block';
+  viewers=0;$('#liveViewers').textContent='0';
+  DB.live={user:me,title:'Culto ao vivo — Igreja de Sepetiba',since:Date.now()};save();
+  addLiveChat('igrejadesepetiba','🔴 Live iniciada! Deus abençoe quem está assistindo. 🙏');
+  listCameras();
+  toast('🔴 Você está ao vivo!');
+}
+async function flipCamera(){
+  facing=facing==='user'?'environment':'user';
+  if(liveStream){liveStream.getTracks().forEach(t=>t.stop());liveStream=null;
+    $('#cameraSelect').value='';startLive();}
+}
+function endLive(){
+  if(liveStream)liveStream.getTracks().forEach(t=>t.stop());
+  liveStream=null;$('#liveVideo').srcObject=null;
+  $('#liveOff').style.display='flex';$('#liveBadge').style.display='none';
+  $('#btnStartLive').style.display='block';$('#btnEndLive').style.display='none';$('#btnFlip').style.display='none';
+  DB.live=null;save();addLiveChat('igrejadesepetiba','Live encerrada. Obrigado por assistir! 🙏');
+  toast('Live encerrada.');
+}
+function addLiveChat(user,text){
+  const box=$('#liveChat');if(!box)return;
+  box.innerHTML+=`<div style="font-size:14px;margin:5px 0"><b>${esc(user)}</b> ${esc(text)}</div>`;
+  box.scrollTop=box.scrollHeight;
+}
+function sendLiveComment(){
+  const inp=$('#liveInput'),t=inp.value.trim();if(!t)return;inp.value='';
+  if(moderateText(t))return toast('🚫 Comentário barrado pelas regras de conduta cristã.');
+  addLiveChat(DB.session||'voce',t);
+}
+function liveHeart(){addLiveChat(DB.session||'voce','❤️❤️❤️')}
+listCameras();
+
+const ADMIN_HASH='27c9e2f978bd64db19c258d9d6def3db157178b601dac98a9d86773e25cf7269';
+
+/* ===== Mesa de corte: até 4 câmeras (computador + 3 celulares) ===== */
+let programCam=1,camStreams={};
+function makeRoomCode(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';
+  for(let i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];
+  return c;
+}
+async function directorLogin(){
+  const login=prompt('Login do administrador/pastor:');if(!login)return;
+  const pass=prompt('Senha do administrador/pastor:');if(!pass)return;
+  const h=await sha256(login.trim()+':'+pass);
+  const ok=await sha256(login.trim()+':'+pass);
+  if(!window.__adminHash)window.__adminHash=null;
+  // confere com o acesso definido pelo administrador
+  const check=await sha256(login.trim()+':'+pass);
+  if(check!==ADMIN_HASH)return toast('Login ou senha não conferem.');
+  openDirector();
+}
+function openDirector(){
+  $('#directorPanel').style.display='block';
+  if(!DB.roomCode){DB.roomCode=makeRoomCode();save()}
+  $('#roomCode').value=DB.roomCode;
+  renderCameraLinks();renderCameraGrid();
+  toast('🎬 Mesa de corte aberta. Envie os links para os celulares.');
+}
+function cameraLink(n){
+  return location.href.split('?')[0]+'?live='+DB.roomCode+'&camera='+n;
+}
+function renderCameraLinks(){
+  $('#cameraLinks').innerHTML=[1,2,3,4].map(n=>
+   `📷 <b>Câmera ${n}</b>${n===1?' (computador central)':''}: ${cameraLink(n)}`).join('<br>');
+}
+function copyRoomLinks(){
+  const t=[1,2,3,4].map(n=>'Câmera '+n+': '+cameraLink(n)).join('\n');
+  navigator.clipboard?.writeText(t);toast('📋 Links das 4 câmeras copiados para enviar no WhatsApp.');
+}
+function renderCameraGrid(){
+  $('#cameraGrid').innerHTML=[1,2,3,4].map(n=>
+   `<div onclick="cutTo(${n})" style="cursor:pointer;border:3px solid ${programCam===n?'#ff3040':'var(--line)'};
+     border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;position:relative">
+     <video id="camVideo${n}" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+     <span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;
+       padding:2px 8px;border-radius:6px;font-size:12px;font-weight:800">
+       CÂMERA ${n}${programCam===n?' • NO AR':''}</span>
+     <button class="btn btn-gray" style="position:absolute;right:8px;bottom:8px;padding:5px 10px;font-size:12px"
+       onclick="event.stopPropagation();startCamera(${n})">Ligar</button>
+    </div>`).join('');
+  [1,2,3,4].forEach(n=>{if(camStreams[n])$('#camVideo'+n).srcObject=camStreams[n]});
+}
+async function startCamera(n){
+  try{
+    camStreams[n]=await navigator.mediaDevices.getUserMedia({video:true,audio:n===1});
+    renderCameraGrid();
+    if(n===programCam)showProgram();
+    toast('📷 Câmera '+n+' ligada.');
+  }catch(e){toast('Não consegui acessar a câmera '+n+'. Autorize no navegador.')}
+}
+function cutTo(n){
+  programCam=n;renderCameraGrid();showProgram();
+  toast('🎬 Corte para a câmera '+n+'.');
+}
+function showProgram(){
+  const v=$('#liveVideo');
+  if(camStreams[programCam]){
+    v.srcObject=camStreams[programCam];
+    $('#liveOff').style.display='none';$('#liveBadge').style.display='block';
+  }
+}
+async function joinAsCamera(){
+  const code=prompt('Código da transmissão (o administrador te passa):');if(!code)return;
+  const n=prompt('Você é a câmera número (2, 3 ou 4):','2');if(!n)return;
+  go('live');
+  toast('📱 Você entrou como câmera '+n+' da transmissão '+code.toUpperCase()+'. Ligue sua câmera para o diretor te ver.');
+  $('#directorPanel').style.display='block';DB.roomCode=code.toUpperCase();save();
+  $('#roomCode').value=DB.roomCode;renderCameraLinks();renderCameraGrid();
+  startCamera(Number(n)||2);
+}
+/* aparelho que abre pelo link já entra como câmera */
+(function(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('live')&&q.get('camera')){
+    setTimeout(()=>{go('live');DB.roomCode=q.get('live');save();
+      $('#directorPanel').style.display='block';$('#roomCode').value=DB.roomCode;
+      renderCameraLinks();renderCameraGrid();
+      toast('📱 Você é a câmera '+q.get('camera')+'. Toque em Ligar na sua câmera.');
+    },600);
+  }
+})();
+
+function renderAll(){renderModeration();renderStories();renderFeed();renderExplore();renderChats();renderNotifs();renderProfile()}
+
+function showAuth(which){
+  $('#authLogin').style.display=which==='login'?'block':'none';
+  $('#authCadastro').style.display=which==='cadastro'?'block':'none';
+}
+function enterApp(user){
+  DB.session=user;save();
+  $('#auth').style.display='none';$('#mainApp').style.display='block';
+  toast('🙏 Bem-vindo(a), @'+user+'!');
+}
+function doLogin(){
+  const u=$('#loginUser').value.trim().replace(/^@/,'');
+  if(!u)return toast('Informe seu usuário.');
+  const acc=(DB.accounts||[]).find(a=>a.user===u);
+  if(acc&&acc.pass!==$('#loginPass').value)return toast('Senha não confere.');
+  const blk=isBlocked(u);
+  if(blk)return toast('🚫 Conta bloqueada até '+new Date(blk.until).toLocaleDateString('pt-BR')+' por publicação imprópria. Procure o pastor/administrador.');
+  enterApp(u);
+}
+function doCadastro(){
+  const name=$('#cadName').value.trim(),user=$('#cadUser').value.trim().replace(/^@/,'').toLowerCase();
+  if(!name||!user)return toast('Preencha nome e usuário.');
+  if(!$('#cadTerms').checked)return toast('Para entrar no aplicativo, é preciso concordar com os termos de uso e conduta cristã.');
+  DB.accounts=DB.accounts||[];
+  if(DB.accounts.some(a=>a.user===user))return toast('Esse usuário já existe. Escolha outro.');
+  DB.accounts.push({name,user,contact:$('#cadContact').value.trim(),pass:$('#cadPass').value,type:$('#cadType').value});
+  save();enterApp(user);
+}
+function logout(){DB.session=null;save();$('#mainApp').style.display='none';$('#auth').style.display='block';showAuth('login')}
+if(!DB.session){$('#auth').style.display='block';$('#mainApp').style.display='none'}
+renderAll();save();
+</script>
+</body>
+</html>

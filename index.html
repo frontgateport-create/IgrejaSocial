@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Igreja de Sepetiba — Rede Social</title>
+<title>Grace &amp; Faith — Igreja de Sepetiba</title>
 <style>
 :root{--bg:#fff;--ink:#0f1419;--muted:#737373;--line:#dbdbdb;--brand:#e1306c;--orange:#f77737;--purple:#833ab4;--blue:#0095f6}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
@@ -77,7 +77,8 @@ label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase
 <body>
 
 <div id="auth" style="display:none;max-width:420px;margin:0 auto;padding:34px 22px;text-align:center">
- <div class="logo" style="font-size:38px">Igreja de Sepetiba</div>
+ <div class="logo" style="font-size:40px">Grace &amp; Faith</div>
+ <p style="font-weight:800;margin-top:2px">Graça e Fé</p>
  <p style="color:var(--muted);margin:8px 0 24px">Nossa casa, nossa gente, nosso lugar de viver a unidade!</p>
  <div id="authLogin">
   <input class="field" id="loginUser" placeholder="Usuário, e-mail ou celular">
@@ -112,7 +113,7 @@ label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase
 </div>
 <div id="mainApp">
 <header><div class="hbar">
- <div class="logo">Igreja de Sepetiba</div>
+ <div class="logo">Grace &amp; Faith</div>
  <div class="row">
   <button class="iconbtn" onclick="go('notificacoes')">♡<span class="badge" id="notifBadge">3</span></button>
   <button class="iconbtn" onclick="go('mensagens')">➤<span class="badge">2</span></button>
@@ -345,7 +346,7 @@ function addComment(i){const inp=$('#comment-'+i),t=inp.value.trim();if(!t)retur
   DB.posts[i].comments.push({u:'voce',t});save();renderFeed();toast('💬 Comentário publicado!')}
 function sharePost(i){const p=DB.posts[i];
   const t=`${p.title} — @${p.user}\n${p.caption}`;
-  if(navigator.share)navigator.share({title:'Igreja de Sepetiba',text:t}).catch(()=>{});
+  if(navigator.share)navigator.share({title:'Grace & Faith',text:t}).catch(()=>{});
   else{navigator.clipboard?.writeText(t);toast('📋 Texto copiado para compartilhar.')}}
 
 function renderExplore(){
@@ -651,7 +652,7 @@ function showAuth(which){
 function enterApp(user){
   DB.session=user;save();
   $('#auth').style.display='none';$('#mainApp').style.display='block';
-  toast('🙏 Bem-vindo(a), @'+user+'!');
+  toast('🙏 Bem-vindo(a) ao Grace & Faith, @'+user+'!');
 }
 function doLogin(){
   const u=$('#loginUser').value.trim().replace(/^@/,'');

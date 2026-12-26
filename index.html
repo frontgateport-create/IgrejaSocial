@@ -217,8 +217,41 @@ label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase
  </div>
 </section>
 
+<section class="page" id="page-config">
+ <div style="padding:18px 16px">
+  <h2>⚙️ Minha conta e configurações</h2>
+  <div id="accountInfo" style="margin:12px 0"></div>
+
+  <h3 style="margin:18px 0 6px">👤 Perfil</h3>
+  <label>Nome</label><input class="field" id="cfgName">
+  <label>Bio</label><textarea class="field" id="cfgBio" rows="2"></textarea>
+  <button class="btn btn-blue" style="width:100%" onclick="saveProfileCfg()">Salvar perfil</button>
+
+  <h3 style="margin:22px 0 6px">🔒 Privacidade</h3>
+  <label style="display:flex;justify-content:space-between;align-items:center;text-transform:none;font-size:14px;color:var(--ink);padding:10px 0">
+   Conta privada <input type="checkbox" id="cfgPrivate" style="width:22px;height:22px"></label>
+  <label style="display:flex;justify-content:space-between;align-items:center;text-transform:none;font-size:14px;color:var(--ink);padding:10px 0">
+   Mostrar que estou online <input type="checkbox" id="cfgOnline" checked style="width:22px;height:22px"></label>
+
+  <h3 style="margin:22px 0 6px">🔔 Notificações</h3>
+  <label style="display:flex;justify-content:space-between;align-items:center;text-transform:none;font-size:14px;color:var(--ink);padding:10px 0">
+   Curtidas e comentários <input type="checkbox" id="cfgNotif" checked style="width:22px;height:22px"></label>
+  <label style="display:flex;justify-content:space-between;align-items:center;text-transform:none;font-size:14px;color:var(--ink);padding:10px 0">
+   Avisar quando a live começar <input type="checkbox" id="cfgLiveNotif" checked style="width:22px;height:22px"></label>
+
+  <h3 style="margin:22px 0 6px">🛡️ Segurança e conduta</h3>
+  <button class="btn btn-gray" style="width:100%;margin-bottom:8px" onclick="changePassword()">Trocar minha senha</button>
+  <button class="btn btn-gray" style="width:100%;margin-bottom:8px" onclick="go('moderacao')">Proteção e moderação</button>
+  <button class="btn btn-gray" style="width:100%" onclick="showTerms()">Termos de uso e conduta cristã</button>
+
+  <button class="btn" style="width:100%;margin-top:26px;background:#ff3040;color:#fff" onclick="logout()">Sair da conta</button>
+  <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:14px">Grace &amp; Faith • Igreja de Sepetiba</p>
+ </div>
+</section>
+
 <section class="page" id="page-perfil">
  <div class="profile">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font-size:17px">igrejadesepetiba</b><button class="iconbtn" onclick="openConfig()">⚙️</button></div>
   <div class="prow">
    <div class="pava"><div class="in">✝️</div></div>
    <div class="stats">
@@ -642,6 +675,39 @@ async function joinAsCamera(){
     },600);
   }
 })();
+
+
+/* ===== Minha conta e configurações ===== */
+function openConfig(){
+  const acc=(DB.accounts||[]).find(a=>a.user===DB.session);
+  $('#accountInfo').innerHTML=`<div class="item" style="padding:0">
+    <div class="avatar" style="background:linear-gradient(45deg,#833ab4,#e1306c)">${(DB.session||'?')[0].toUpperCase()}</div>
+    <div class="grow"><b>@${esc(DB.session||'visitante')}</b>
+    <div class="sub">${acc?esc(acc.name)+' • '+esc(acc.type):'Conta da igreja'}</div></div></div>`;
+  $('#cfgName').value=acc?acc.name:'';
+  $('#cfgBio').value=DB.bio||'';
+  const c=DB.config||{};
+  $('#cfgPrivate').checked=!!c.private;$('#cfgOnline').checked=c.online!==false;
+  $('#cfgNotif').checked=c.notif!==false;$('#cfgLiveNotif').checked=c.liveNotif!==false;
+  go('config');
+}
+function saveProfileCfg(){
+  const acc=(DB.accounts||[]).find(a=>a.user===DB.session);
+  if(acc)acc.name=$('#cfgName').value.trim()||acc.name;
+  DB.bio=$('#cfgBio').value.trim();
+  DB.config={private:$('#cfgPrivate').checked,online:$('#cfgOnline').checked,
+    notif:$('#cfgNotif').checked,liveNotif:$('#cfgLiveNotif').checked};
+  save();toast('✅ Configurações salvas.');
+}
+function changePassword(){
+  const acc=(DB.accounts||[]).find(a=>a.user===DB.session);
+  if(!acc)return toast('Entre com sua conta para trocar a senha.');
+  const p=prompt('Nova senha:');if(!p)return;
+  acc.pass=p;save();toast('🔒 Senha trocada.');
+}
+function showTerms(){
+  alert('Termos de uso e conduta cristã\n\nÉ proibido publicar fotos, vídeos ou textos com exposição do corpo ou roupa de banho; bebidas alcoólicas ou ambientes de bar; pessoas em estado de embriaguez; palavras de baixo calão; e qualquer conteúdo contrário à fé, à prática do Evangelho, à Palavra de Deus e aos costumes cristãos.\n\nO aplicativo identifica esse tipo de publicação automaticamente, exclui o conteúdo e bloqueia a conta por 30 dias. Somente o administrador/pastor pode desbloquear antes do prazo.');
+}
 
 function renderAll(){renderModeration();renderStories();renderFeed();renderExplore();renderChats();renderNotifs();renderProfile()}
 

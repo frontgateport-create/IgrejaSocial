@@ -257,6 +257,7 @@ label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
+const ADMIN_HASHES=['27c9e2f978bd64db19c258d9d6def3db157178b601dac98a9d86773e25cf7269','96d0e93267644ba6d1adc39b2a78cfad608907bccb061438e494265f8f8ce6c9'];
 const KEY='igreja-social-v1';
 const GRADS=['linear-gradient(135deg,#833ab4,#e1306c)','linear-gradient(135deg,#f77737,#e1306c)','linear-gradient(135deg,#111,#833ab4)','linear-gradient(135deg,#0095f6,#833ab4)','linear-gradient(135deg,#f59e0b,#e1306c)','linear-gradient(135deg,#16a34a,#0095f6)'];
 const seed={following:false,seenStories:[],posts:[
@@ -277,7 +278,19 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';se
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const STORIES=[{u:'igrejadesepetiba',e:'✝️',t:'Culto de domingo\n9h30 e 19h'},{u:'louvor',e:'🎵',t:'Ensaio quarta\n19h30'},{u:'kids',e:'🧒',t:'Sepetiba Kids\nDomingo'},{u:'pgm.move',e:'🔥',t:'PGM Move\nTerça 20h'},{u:'oracao',e:'🙏',t:'Jardim de Oração\nTer e qui 8h'},{u:'maratona',e:'📖',t:'Maratona Bíblica\nLeia hoje'}];
 
-function go(p){
+
+/* ===== Live só para o administrador ===== */
+let liveUnlocked=false;
+async function askAdmin(){
+  const login=prompt('🔴 Área da live — só o administrador.\nLogin do administrador:');if(!login)return false;
+  const pass=prompt('Senha do administrador:');if(!pass)return false;
+  const h=await sha256(login.trim()+':'+pass);
+  if(!ADMIN_HASHES.includes(h)){toast('Login ou senha não conferem.');return false}
+  liveUnlocked=true;return true;
+}
+
+async function go(p){
+  if(p==='live'&&!liveUnlocked){if(!await askAdmin())return;}
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='page-'+p));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
   if(p==='notificacoes')$('#notifBadge').style.display='none';
@@ -468,7 +481,7 @@ async function adminUnlock(){
   const login=prompt('Login do administrador/pastor:');if(!login)return;
   const pass=prompt('Senha do administrador/pastor:');if(!pass)return;
   const h=await sha256(login.trim()+':'+pass);
-  if(h!=='27c9e2f978bd64db19c258d9d6def3db157178b601dac98a9d86773e25cf7269')return toast('Login ou senha não conferem.');
+  if(!ADMIN_HASHES.includes(h))return toast('Login ou senha não conferem.');
   const blocked=(DB.blocked||[]).filter(b=>Date.now()<b.until);
   if(!blocked.length)return toast('Nenhuma conta bloqueada no momento. 🙏');
   const user=prompt('Contas bloqueadas:\n'+blocked.map(b=>'@'+b.user).join('\n')+'\n\nDigite o usuário para desbloquear:');
@@ -535,7 +548,6 @@ function sendLiveComment(){
 function liveHeart(){addLiveChat(DB.session||'voce','❤️❤️❤️')}
 listCameras();
 
-const ADMIN_HASH='27c9e2f978bd64db19c258d9d6def3db157178b601dac98a9d86773e25cf7269';
 
 /* ===== Mesa de corte: até 4 câmeras (computador + 3 celulares) ===== */
 let programCam=1,camStreams={};
@@ -552,7 +564,7 @@ async function directorLogin(){
   if(!window.__adminHash)window.__adminHash=null;
   // confere com o acesso definido pelo administrador
   const check=await sha256(login.trim()+':'+pass);
-  if(check!==ADMIN_HASH)return toast('Login ou senha não conferem.');
+  if(!ADMIN_HASHES.includes(check))return toast('Login ou senha não conferem.');
   openDirector();
 }
 function openDirector(){
